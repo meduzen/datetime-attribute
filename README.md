@@ -240,8 +240,9 @@ setTzSeparator('')
 tzOffset(3)       // '+0300'
 tzOffset(-9, -30)  // '-0930'
 
-// Switch back to the default.
-setTzSeparator(':')
+// Restore the default separator without changing the timezone range.
+setTzSeparator()
+tzOffset(3)        // '+03:00'
 ```
 
 ### Real-world timezone offset

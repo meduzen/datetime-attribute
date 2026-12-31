@@ -17,9 +17,11 @@ describe('setTzSeparator', () => {
     expect(() => setTzSeparator(42)).toThrow(Error)
   })
 
-  test('no timezone separator', () => {
+  test('resets only the separator when called without an argument', () => {
+    setTzConfig({ separator: '', inRealWorldRange: true })
     setTzSeparator()
-    expect(tzOffset(3)).toBe('+0300')
+    expect(tzOffset(3)).toBe('+03:00')
+    expect(tzConfig.inRealWorldRange).toBe(true)
   })
 
   test('empty string timezone separator', () => {
