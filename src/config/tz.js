@@ -43,12 +43,12 @@ export const setTzConfig = (options = defaultConfig) => {
 }
 
 /**
- * Set timezone separator
+ * Set the timezone separator, or omit it to restore the default.
  *
- * @param {TimezoneOptions['separator']} [separator='']
+ * @param {TimezoneOptions['separator']} [separator=':']
  * @returns {TimezoneOptions}
  */
-export const setTzSeparator = (separator = '') => setTzConfig({ separator })
+export const setTzSeparator = (separator = defaultConfig.separator) => setTzConfig({ separator })
 
 /**
  * Shift timezones to be inside the real-world (IANA) range
